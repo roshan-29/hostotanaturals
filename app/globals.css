@@ -119,8 +119,18 @@ em {
 .nav__logo {
   justify-self: start;
   display: inline-flex;
-  padding: 6px;
-  margin-left: -6px;
+  padding: 4px 8px;
+  margin-left: -8px;
+  border-radius: 12px;
+  transition: background-color 0.35s;
+}
+.nav__logo img {
+  height: 46px;
+  width: auto;
+}
+/* The green logo sits on a cream chip over red sections. */
+.nav--on-red .nav__logo {
+  background: var(--cream);
 }
 .nav__links {
   display: flex;
@@ -165,6 +175,9 @@ em {
     font-size: 10px;
     letter-spacing: 0.14em;
   }
+  .nav__logo img {
+    height: 38px;
+  }
   .nav__cta {
     min-height: 38px;
     padding: 0 14px;
@@ -175,6 +188,9 @@ em {
 @media (max-width: 420px) {
   .nav__links {
     gap: 10px;
+  }
+  .nav__logo img {
+    height: 32px;
   }
   .nav__links a {
     font-size: 9px;
@@ -740,6 +756,16 @@ em {
   align-items: center;
   gap: 14px;
 }
+.footer__logo {
+  height: clamp(72px, 9vw, 100px);
+  width: auto;
+}
+.footer__text a {
+  text-decoration: none;
+}
+.footer__text a:hover {
+  text-decoration: underline;
+}
 .footer__name {
   margin: 0;
   font-family: var(--serif);
@@ -783,4 +809,12 @@ em {
   .nav {
     transition: none;
   }
+}
+
+.order__cta:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.order__note--ok {
+  color: var(--cream);
 }

@@ -39,8 +39,11 @@ Bold, appetising and minimal, with lots of empty space and very little text.
 
 ## Logo
 
-- Nav: `components/MangoMark.tsx` is a symbol-only mango with a stem and a leaf (no
-  text). It uses `currentColor`, so it flips red and cream with the nav.
+- Nav and footer use the real Hostota Naturals logo: `public/brand/hostota-logo.png`
+  (background removed from the supplied image; original kept in `work/brand/`).
+  Over red sections the nav puts it on a small cream chip so the green stays readable.
+- A higher-resolution logo (SVG or large PNG) would look sharper; replace the file with the same name.
+- `components/MangoMark.tsx` (a symbol-only mango) is kept as a spare icon.
 - Browser icon: `public/icon.svg` (a cream mango on a red rounded square).
 
 ## Accessibility

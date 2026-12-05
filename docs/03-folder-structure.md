@@ -6,6 +6,7 @@ hostotanaturals/
 │   ├── layout.tsx          HTML shell, fonts, SEO metadata
 │   ├── page.tsx            The single page: puts all sections together + structured data
 │   ├── globals.css         ALL styles (colours, layout, responsive rules)
+│   ├── api/razorpay/       Server routes: create payment order, verify payment
 │   ├── robots.ts           Generates /robots.txt
 │   └── sitemap.ts          Generates /sitemap.xml
 ├── components/             Pieces of the page (React components)
@@ -23,16 +24,20 @@ hostotanaturals/
 │   ├── frameSequence.ts    Draws image frames on a canvas with dissolves
 │   ├── media.ts            Where every media file lives, placeholder settings
 │   ├── products.ts         Sizes and prices
-│   └── site.ts             Site name, title, description, URL
+│   ├── razorpay.ts         Reads Razorpay keys (server only)
+│   └── site.ts             Site name, title, description, URL, contact
 ├── public/                 Files served as-is
 │   ├── icon.svg            Browser tab icon
+│   ├── brand/              Hostota logo (transparent PNG)
 │   └── media/              Real photos, videos, frame sequences (when generated)
 ├── media-src/              Source video clips before converting to frames (not served)
 ├── scripts/
-│   └── extract-frames.mjs  The `npm run frames` script
+│   ├── extract-frames.mjs  The `npm run frames` script
+│   └── build-preview.mjs   The `npm run preview` script (static preview copy)
 ├── work/
 │   └── media-prompts.md    Prompts for generating all media
 ├── docs/                   This documentation
+├── .env.example            Names of the environment variables (no real values)
 ├── notes.md                Decisions + open questions
 ├── log.md                  Work log
 ├── package.json            Project name, scripts, dependencies

@@ -37,3 +37,4 @@ New to the project? Start with [`docs/README.md`](docs/README.md).
 - `components/Product.tsx`, `OrderBlock.tsx`: jar fill/seal, sizes, quantity, order
 - `lib/frameSequence.ts`: canvas frame player with dissolves (pure function of scroll)
 - `lib/products.ts`: sizes and placeholder prices
+- `app/api/razorpay/`: payment order + verification (keys via `.env.local`, see `.env.example`)

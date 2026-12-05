@@ -1,18 +1,87 @@
 "use client";
 
 import { useState } from "react";
-
 import { SIZES } from "@/lib/products";
+
+type RazorpayOptions = Record<string, unknown>;
+declare global {
+  interface Window {
+    Razorpay?: new (o: RazorpayOptions) => { open: () => void; on: (e: string, f: (r: unknown) => void) => void };
+  }
+}
+
+type Status = { kind: "idle" | "busy" | "ok" | "error"; text: string };
+
+let checkoutScript: Promise<void> | null = null;
+function loadCheckout() {
+  if (window.Razorpay) return Promise.resolve();
+  if (!checkoutScript) {
+    checkoutScript = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = "https://checkout.razorpay.com/v1/checkout.js";
+      s.onload = () => resolve();
+      s.onerror = () => {
+        checkoutScript = null;
+        reject(new Error("checkout_script"));
+      };
+      document.body.appendChild(s);
+    });
+  }
+  return checkoutScript;
+}
 
 export default function OrderBlock() {
   const [size, setSize] = useState("250");
   const [qty, setQty] = useState(1);
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<Status>({ kind: "idle", text: "" });
 
-  const order = (e: React.FormEvent) => {
+  const order = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Placeholder: wire to checkout / WhatsApp / payment gateway once chosen.
-    setSent(true);
+    setStatus({ kind: "busy", text: "Opening secure checkout…" });
+    try {
+      const res = await fetch("api/razorpay/order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ size, qty }),
+      });
+      if ([404, 405, 501, 503].includes(res.status)) {
+        setStatus({ kind: "error", text: "Online payment isn't switched on yet (Razorpay keys not added). Please contact us to order." });
+        return;
+      }
+      if (!res.ok) throw new Error("order");
+      const o = await res.json();
+      await loadCheckout();
+      const rzp = new window.Razorpay!({
+        key: o.keyId,
+        amount: o.amount,
+        currency: o.currency,
+        order_id: o.orderId,
+        name: "Hostota Naturals",
+        description: o.description,
+        image: new URL("brand/hostota-logo.png", window.location.href).toString(),
+        theme: { color: "#A8161A" },
+        handler: async (r: Record<string, string>) => {
+          setStatus({ kind: "busy", text: "Confirming payment…" });
+          const v = await fetch("api/razorpay/verify", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(r),
+          });
+          const ok = v.ok && (await v.json()).ok;
+          setStatus(
+            ok
+              ? { kind: "ok", text: `Thank you! Payment received (ID ${r.razorpay_payment_id}). We'll be in touch about delivery.` }
+              : { kind: "error", text: "We couldn't confirm the payment. If money was taken, please contact us with your payment ID." },
+          );
+        },
+        modal: { ondismiss: () => setStatus({ kind: "idle", text: "" }) },
+      });
+      rzp.on("payment.failed", () => setStatus({ kind: "error", text: "Payment failed. No money was taken. Please try again." }));
+      rzp.open();
+      setStatus({ kind: "idle", text: "" });
+    } catch {
+      setStatus({ kind: "error", text: "Something went wrong opening checkout. Please try again." });
+    }
   };
 
   return (
@@ -48,12 +117,12 @@ export default function OrderBlock() {
             +
           </button>
         </div>
-        <button type="submit" className="pill pill--cream order__cta">
+        <button type="submit" className="pill pill--cream order__cta" disabled={status.kind === "busy"}>
           Order now
         </button>
       </div>
-      <p className="order__note" role="status">
-        {sent ? "Thank you. Online ordering opens soon (placeholder: checkout not connected yet)." : " "}
+      <p className={`order__note order__note--${status.kind}`} role="status">
+        {status.text || " "}
       </p>
     </form>
   );

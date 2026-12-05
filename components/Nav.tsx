@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import MangoMark from "./MangoMark";
 import { scrollToId } from "./SmoothScroll";
 import { onScrollFrame } from "@/lib/scroll";
 
@@ -48,7 +47,8 @@ export default function Nav() {
   return (
     <header className={`nav nav--on-${theme} ${hidden ? "nav--hidden" : ""}`}>
       <a href="#top" className="nav__logo" onClick={go("top")} aria-label="Hostota Naturals, back to top">
-        <MangoMark size={34} />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="brand/hostota-logo.png" alt="Hostota Naturals" width={92} height={50} />
       </a>
       <nav aria-label="Main" className="nav__links">
         {LINKS.map((l) => (

@@ -10,8 +10,13 @@
 - Intro location: "Heggarni, Sirsi, Karnataka." (Roshan confirmed Karnataka brand, not Guntur.)
 - Heggarni address from public listing: 38/ Hostota, Siddhapura, Heggarni 581331, Karnataka.
 
+- Order now uses Razorpay (Roshan, 5 Dec). Keys only via env vars; placeholders in .env.example.
+- Nav and footer use the real Hostota logo (Roshan, 5 Dec), on a cream chip over red.
+- Preview: static export published as a private claude.ai artifact (no payments).
+
 ## Open questions for Roshan
 - Prices ₹149 / ₹299 / ₹549 are placeholders.
-- Order now: no checkout yet. Choose: WhatsApp order, Razorpay, Shopify, or other.
-- Contact phone / email for the footer.
+- Razorpay: add keys (test first); decide how to collect delivery address and where to save orders.
+- Real contact email/phone (placeholders now: hello@example.com, +91 00000 00000).
+- A high-resolution logo file would look sharper than the screenshot.
 - Media generator: Higgsfield was not reachable from the build environment. Which tool to use, and OK to spend credits?

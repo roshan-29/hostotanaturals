@@ -34,5 +34,6 @@ All motion is **real photographic video**, never cartoon or drawn effects.
 - The site code is complete.
 - The photos and videos are **placeholders** (dashed boxes labelled "PLACEHOLDER").
   They get replaced by real footage; see [06-media-pipeline.md](06-media-pipeline.md).
-- "Order now" does not take payment yet. A checkout method still needs to be chosen.
+- "Order now" uses Razorpay. It works once Razorpay keys are added (see [13](13-payments-razorpay.md)).
+- Email and phone are placeholders.
 - Prices (₹149 / ₹299 / ₹549) are placeholders.

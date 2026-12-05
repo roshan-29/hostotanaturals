@@ -17,11 +17,11 @@ The cards, Google product data and layout update automatically.
 ## Change the order description
 `components/OrderBlock.tsx` → the `order__desc` paragraph.
 
-## Add contact details
-`components/Footer.tsx` → replace "Phone and email coming soon."
+## Add real contact details
+`lib/site.ts` → `CONTACT` (currently placeholders hello@example.com / +91 00000 00000).
 Use a public business number only, never personal data.
 
-## Connect Order now to WhatsApp (example)
+## Alternative: WhatsApp ordering instead of Razorpay (example)
 In `OrderBlock.tsx`, inside `order()`:
 ```ts
 const s = SIZES.find((x) => x.id === size)!;

@@ -1,18 +1,22 @@
-import MangoMark from "./MangoMark";
+import { CONTACT } from "@/lib/site";
 
 export default function Footer() {
+  const tel = CONTACT.phone.replace(/[^\d+]/g, "");
   return (
     <footer id="contact" data-theme="cream" className="footer">
       <div className="footer__inner">
         <div className="footer__brand">
-          <MangoMark size={44} />
-          <p className="footer__name">Hostota Naturals</p>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="brand/hostota-logo.png" alt="Hostota Naturals" className="footer__logo" width={186} height={101} />
         </div>
         <div className="footer__cols">
           <div>
             <p className="eyebrow">Contact</p>
-            {/* Placeholder: add phone / WhatsApp / email once confirmed. */}
-            <p className="footer__text">Phone and email coming soon.</p>
+            <p className="footer__text">
+              <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+              <br />
+              <a href={`tel:${tel}`}>{CONTACT.phone}</a>
+            </p>
           </div>
           <div>
             <p className="eyebrow">Find us</p>
@@ -20,6 +24,7 @@ export default function Footer() {
               38/ Hostota, Siddhapura, Heggarni 581331
               <br />
               near Sirsi, Uttara Kannada, Karnataka
+              <br />
               <br />
               Pattanagere, Bengaluru, Karnataka
             </address>

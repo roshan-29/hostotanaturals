@@ -65,8 +65,8 @@ There are three cases:
 - Right: the order block, with a 2-line description, 100 g / 250 g / 500 g cards, the − 01 + stepper and Order now.
 - On phones and portrait tablets, the order block moves **below** the pinned
   jar so text never overlaps the product.
-- "Order now" currently shows a thank-you note only (no checkout yet).
+- "Order now" opens Razorpay Checkout (see [13](13-payments-razorpay.md)). Without keys it shows a friendly "not switched on yet" note.
 
 ## Footer (`components/Footer.tsx`)
 
-Cream background, brand, contact (to be filled in) and both addresses. Its id is `contact`.
+Cream background, logo, contact (placeholder email/phone in `lib/site.ts`) and both addresses. Its id is `contact`.

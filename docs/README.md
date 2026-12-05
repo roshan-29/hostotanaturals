@@ -16,6 +16,7 @@ Start here if you are new. Read the files in order. Each one is short.
 | 10 | [10-skills-a-to-z.md](10-skills-a-to-z.md) | Every skill and tool used, A to Z, with learning links |
 | 11 | [11-troubleshooting.md](11-troubleshooting.md) | Common problems and fixes |
 | 12 | [12-how-to-change-things.md](12-how-to-change-things.md) | Recipes: change price, text, colour, add a size |
+| 13 | [13-payments-razorpay.md](13-payments-razorpay.md) | How Order now takes payment with Razorpay |
 
 Other useful files in the repo root:
 
