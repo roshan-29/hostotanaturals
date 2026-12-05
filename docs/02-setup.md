@@ -7,7 +7,6 @@
 | Node.js 20 or newer | Runs Next.js | `node -v` |
 | npm (comes with Node) | Installs packages | `npm -v` |
 | Git | Gets the code, saves changes | `git --version` |
-| ffmpeg (only for media work) | Turns videos into frames | `ffmpeg -version` |
 | VS Code (recommended) | Code editor | |
 
 ## The quickest way to see it
@@ -32,7 +31,6 @@ npm install
 | `npm run build` | Makes the optimised production version (also checks for TypeScript errors). |
 | `npm start` | Runs the production build (run `npm run build` first). |
 | `npm run preview` | Builds a static copy in `preview-out/` that opens from any folder (used for the online preview; no payments). |
-| `npm run frames` | Turns video clips in `media-src/` into image frames (see [06](06-media-pipeline.md)). |
 
 ## Environment variable
 

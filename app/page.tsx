@@ -1,11 +1,14 @@
 import Nav from "@/components/Nav";
-import Intro from "@/components/Intro";
+import Hero from "@/components/Hero";
 import Process from "@/components/Process";
-import Product from "@/components/Product";
+import Shop from "@/components/Shop";
 import Footer from "@/components/Footer";
+import CartDrawer from "@/components/CartDrawer";
 import SmoothScroll from "@/components/SmoothScroll";
-import { SIZES } from "@/lib/products";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
+import Defs from "@/components/art/Defs";
+import { CartProvider } from "@/lib/cart";
+import { PRODUCTS } from "@/lib/products";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -28,36 +31,38 @@ const jsonLd = {
         { "@type": "PostalAddress", addressLocality: "Pattanagere, Bengaluru", addressRegion: "Karnataka", addressCountry: "IN" },
       ],
     },
-    {
+    ...PRODUCTS.map((p) => ({
       "@type": "Product",
-      name: "Raw Mango Pickle",
-      description: SITE_DESCRIPTION,
+      name: p.name,
+      description: p.description,
       brand: { "@id": `${SITE_URL}/#org` },
-      category: "Pickles",
-      offers: SIZES.map((s) => ({
+      category: p.art === "pulav" ? "Spice mixes" : "Pickles",
+      offers: p.variants.map((v) => ({
         "@type": "Offer",
-        name: s.label,
-        price: s.price,
+        name: v.label,
+        price: v.price,
         priceCurrency: "INR",
         availability: "https://schema.org/InStock",
         url: `${SITE_URL}/#shop`,
       })),
-    },
+    })),
   ],
 };
 
 export default function Home() {
   return (
-    <>
+    <CartProvider>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <Defs />
       <SmoothScroll />
       <Nav />
       <main>
-        <Intro />
+        <Hero />
         <Process />
-        <Product />
+        <Shop />
       </main>
       <Footer />
-    </>
+      <CartDrawer />
+    </CartProvider>
   );
 }

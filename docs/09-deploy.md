@@ -20,10 +20,9 @@ npm start          # serves on port 3000; put it behind nginx or the host's prox
 
 ## Before going live, check
 
-- [ ] Real media added (no "PLACEHOLDER" boxes)
 - [ ] Prices confirmed in `lib/products.ts`
-- [ ] Order now connected to a real checkout
-- [ ] Contact details in `components/Footer.tsx`
+- [ ] Razorpay live keys added; delivery address + order saving decided
+- [ ] Real contact details in `lib/site.ts`
 - [ ] `NEXT_PUBLIC_SITE_URL` set
 - [ ] Tested on a real phone (Android + iPhone)
 

@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
-  keywords: ["mango pickle", "raw mango pickle", "South Indian pickle", "avakaya", "homemade pickle", "Hostota Naturals", "Karnataka"],
+  keywords: ["mango pickle", "midigayi pickle", "Malnad pickle", "Sirsi pickle", "homemade pickle", "pulav powder", "Hostota Naturals", "Karnataka"],
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FFF3DF",
+  themeColor: "#F6F3EB",
   width: "device-width",
   initialScale: 1,
 };

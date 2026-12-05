@@ -55,6 +55,8 @@ export default function SmoothScroll() {
 export function scrollToId(id: string) {
   const el = document.getElementById(id);
   if (!el) return;
-  if (window.__lenis) window.__lenis.scrollTo(el, { duration: 1.4 });
-  else el.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth" });
+  const nav = (document.querySelector(".nav") as HTMLElement | null)?.offsetHeight ?? 0;
+  const offset = id === "top" ? -1e5 : -nav;
+  if (window.__lenis) window.__lenis.scrollTo(el, { duration: 1.4, offset });
+  else window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY + offset), behavior: prefersReducedMotion() ? "auto" : "smooth" });
 }

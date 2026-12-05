@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { scrollToId } from "./SmoothScroll";
+import { useCart } from "@/lib/cart";
 import { onScrollFrame } from "@/lib/scroll";
 
 const LINKS = [
@@ -11,30 +12,11 @@ const LINKS = [
 ];
 
 export default function Nav() {
-  const [theme, setTheme] = useState<"cream" | "red">("cream");
-  const [hidden, setHidden] = useState(false);
-  const lastY = useRef(0);
+  const { count, setOpen } = useCart();
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const update = () => {
-      const y = window.scrollY;
-      // Slide away on scroll down, return on scroll up (always shown near top).
-      if (y < 80) setHidden(false);
-      else if (y > lastY.current + 4) setHidden(true);
-      else if (y < lastY.current - 4) setHidden(false);
-      lastY.current = y;
-
-      // Flip colours to suit the section under the bar.
-      const probe = 36;
-      const sections = document.querySelectorAll<HTMLElement>("[data-theme]");
-      for (const s of sections) {
-        const r = s.getBoundingClientRect();
-        if (r.top <= probe && r.bottom > probe) {
-          setTheme(s.dataset.theme === "red" ? "red" : "cream");
-          break;
-        }
-      }
-    };
+    const update = () => setScrolled(window.scrollY > 8);
     update();
     return onScrollFrame(update);
   }, []);
@@ -45,7 +27,7 @@ export default function Nav() {
   };
 
   return (
-    <header className={`nav nav--on-${theme} ${hidden ? "nav--hidden" : ""}`}>
+    <header className={`nav ${scrolled ? "nav--scrolled" : ""}`}>
       <a href="#top" className="nav__logo" onClick={go("top")} aria-label="Hostota Naturals, back to top">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="brand/hostota-logo.png" alt="Hostota Naturals" width={92} height={50} />
@@ -57,9 +39,18 @@ export default function Nav() {
           </a>
         ))}
       </nav>
-      <a href="#shop" className="pill nav__cta" onClick={go("shop")}>
-        Order now
-      </a>
+      <div className="nav__right">
+        <button type="button" className="cart-btn" onClick={() => setOpen(true)} aria-label={`Open cart, ${count} item${count === 1 ? "" : "s"}`}>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8Z" />
+            <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+          </svg>
+          {count > 0 && <span className="cart-btn__count">{count}</span>}
+        </button>
+        <a href="#shop" className="pill pill--red nav__cta" onClick={go("shop")}>
+          Order now
+        </a>
+      </div>
     </header>
   );
 }

@@ -6,7 +6,6 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "frames": "node scripts/extract-frames.mjs",
     "preview": "node scripts/build-preview.mjs"
   },
   "dependencies": {

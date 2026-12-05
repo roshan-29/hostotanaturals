@@ -1,29 +1,20 @@
-# 8. SEO: how Google reads the site
+# 8. SEO
 
-## Why Next.js
+Next.js pre-renders the page so Google sees all text immediately.
 
-A plain React app sends an empty page and builds it with JavaScript, which is
-bad for search engines. Next.js **pre-renders** the page as HTML, so Google sees
-all the text, headings and links immediately.
+| Item | Where |
+|---|---|
+| Title + description | `lib/site.ts` |
+| Keywords, Open Graph, Twitter, canonical, robots | `app/layout.tsx` |
+| `robots.txt`, `sitemap.xml` | `app/robots.ts`, `app/sitemap.ts` |
+| Structured data: Organization (both addresses) + one Product per item with INR offers per size | `app/page.tsx` |
+| One `<h1>` ("Mango Pickle"), sections use `<h2>`/`<h3>` | components |
 
-## What's in place
+All illustrations are inline SVG with `aria-label`s, so there are no images to optimise.
 
-| Item | Where | Notes |
-|------|-------|-------|
-| Page title + description | `lib/site.ts` → `app/layout.tsx` | Shown in Google results |
-| Keywords | `app/layout.tsx` | Minor signal |
-| Canonical URL | `app/layout.tsx` (`alternates`) | Avoids duplicate pages |
-| Open Graph / Twitter | `app/layout.tsx` | Preview when the link is shared on WhatsApp, Facebook, X |
-| `robots.txt` | `app/robots.ts` | Allows all crawlers |
-| `sitemap.xml` | `app/sitemap.ts` | Lists the page |
-| Structured data (JSON-LD) | `app/page.tsx` | `Organization` (both addresses) + `Product` with INR prices per size |
-| Language | `<html lang="en-IN">` | Indian English |
-| One `<h1>` | Intro title "Mango Pickle" | Section titles are `<h2>` |
-
-## To do before launch
-
+## Before launch
 - Set `NEXT_PUBLIC_SITE_URL` to the real domain.
-- Add a share image (`app/opengraph-image.png`, 1200×630) once real photos exist.
-- Register the site in Google Search Console and submit `sitemap.xml`.
-- Create or claim the Google Business Profile for both locations.
-- Check the result with Google's Rich Results Test (for the product data).
+- Add a 1200×630 share image (`app/opengraph-image.png`).
+- Google Search Console: verify and submit the sitemap.
+- Google Business Profile for Heggarni (and Pattanagere).
+- Check structured data with Google's Rich Results Test.

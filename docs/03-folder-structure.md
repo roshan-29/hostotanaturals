@@ -2,53 +2,53 @@
 
 ```
 hostotanaturals/
-├── app/                    Next.js "App Router": the page itself
+├── app/
 │   ├── layout.tsx          HTML shell, fonts, SEO metadata
-│   ├── page.tsx            The single page: puts all sections together + structured data
-│   ├── globals.css         ALL styles (colours, layout, responsive rules)
+│   ├── page.tsx            The page: puts the sections together + Google structured data
+│   ├── globals.css         ALL styles (colours, layout, responsive rules, ambient animations)
 │   ├── api/razorpay/       Server routes: create payment order, verify payment
-│   ├── robots.ts           Generates /robots.txt
-│   └── sitemap.ts          Generates /sitemap.xml
-├── components/             Pieces of the page (React components)
-│   ├── Nav.tsx             Top bar: logo, links, Order now; flips colours, hides on scroll
-│   ├── MangoMark.tsx       The mango symbol logo (SVG)
-│   ├── SmoothScroll.tsx    Starts Lenis smooth scrolling
-│   ├── Intro.tsx           Section 1: intro video, scroll lock, title rise
-│   ├── Process.tsx         Section 2: pinned scroll video + step indicator
-│   ├── Product.tsx         Section 3: hanging mango, jar video, order block placement
-│   ├── OrderBlock.tsx      Size cards, quantity stepper, Order now button
-│   ├── Footer.tsx          Contact and addresses
-│   └── useFrameSequence.ts Connects a canvas to scroll position
-├── lib/                    Logic and settings (no visuals)
-│   ├── scroll.ts           Scroll "bus", progress maths, intro-done event
-│   ├── frameSequence.ts    Draws image frames on a canvas with dissolves
-│   ├── media.ts            Where every media file lives, placeholder settings
-│   ├── products.ts         Sizes and prices
+│   ├── robots.ts           /robots.txt
+│   └── sitemap.ts          /sitemap.xml
+├── components/
+│   ├── Nav.tsx             Sticky top bar: logo, links, cart button, Order now
+│   ├── Hero.tsx            Hero text + illustrated crate scene with parallax
+│   ├── Process.tsx         Pinned 5-step scroll story + step pills + captions
+│   ├── Shop.tsx            Product cards (sizes, spice level, quantity, Add to cart)
+│   ├── ProductArt.tsx      SVG illustration for each product
+│   ├── CartDrawer.tsx      Slide-out cart and Razorpay checkout
+│   ├── Footer.tsx          Green footer: trust points, contact, addresses
+│   ├── SmoothScroll.tsx    Lenis smooth scrolling + scrollToId()
+│   └── art/
+│       ├── Defs.tsx        Shared SVG gradients, textures, shadows, filters, shapes
+│       ├── parts.tsx       Reusable drawings: Mango, Chilli, Cube, Jar, Pouch, Crate, Basket, Gift box
+│       └── scenes.tsx      The 5 process scenes, each a function of progress t
+├── lib/
+│   ├── products.ts         Products, sizes, prices (also used by the server for payments)
+│   ├── cart.tsx            Cart state (React context, saved in the browser)
+│   ├── anim.ts             Easing helpers (clamp, lerp, drop, easeOut…)
+│   ├── scroll.ts           Scroll bus + section progress maths
 │   ├── razorpay.ts         Reads Razorpay keys (server only)
-│   └── site.ts             Site name, title, description, URL, contact
-├── public/                 Files served as-is
-│   ├── icon.svg            Browser tab icon
-│   ├── brand/              Hostota logo (transparent PNG)
-│   └── media/              Real photos, videos, frame sequences (when generated)
-├── media-src/              Source video clips before converting to frames (not served)
-├── scripts/
-│   ├── extract-frames.mjs  The `npm run frames` script
-│   └── build-preview.mjs   The `npm run preview` script (static preview copy)
-├── work/
-│   └── media-prompts.md    Prompts for generating all media
+│   └── site.ts             Site name, SEO text, URL, contact details
+├── public/
+│   ├── brand/hostota-logo.png   The logo (transparent PNG)
+│   └── icon.svg            Browser tab icon
+├── scripts/build-preview.mjs    `npm run preview`: static copy for the online preview
 ├── docs/                   This documentation
+├── work/
+│   ├── brand/              Original logo file
+│   └── archive-v1/         The first (photo/video) design, kept for reference
 ├── .env.example            Names of the environment variables (no real values)
-├── notes.md                Decisions + open questions
-├── log.md                  Work log
-├── package.json            Project name, scripts, dependencies
-├── tsconfig.json           TypeScript settings
-└── next.config.ts          Next.js settings
+├── notes.md / log.md       Decisions + open questions / work log
+└── package.json, tsconfig.json, next.config.ts
 ```
 
 ## Rule of thumb
 
-- Want to change **how it looks**? → `app/globals.css`
-- Want to change **text**? → the component in `components/`
-- Want to change **prices/sizes**? → `lib/products.ts`
-- Want to change **media file names**? → `lib/media.ts`
-- Want to change **Google title/description**? → `lib/site.ts`
+| To change… | Edit |
+|---|---|
+| Look, colours, spacing | `app/globals.css` |
+| Products, sizes, prices | `lib/products.ts` |
+| A drawing | `components/art/parts.tsx` (objects) or `scenes.tsx` (process) |
+| Gradients/textures | `components/art/Defs.tsx` |
+| Step names and captions | `components/Process.tsx` → `STEPS` |
+| Contact details, SEO title | `lib/site.ts` |

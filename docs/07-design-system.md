@@ -1,54 +1,31 @@
 # 7. Design system
 
-## Colours (CSS variables in `app/globals.css`)
+## Colours (`app/globals.css`)
 
 | Name | Hex | Use |
-|------|-----|-----|
-| `--red` chilli red | `#A8161A` | Main scenes (process, product), text on cream |
-| `--cream` warm cream | `#FFF3DF` | Intro, footer, text on red |
-| `--turmeric` turmeric yellow | `#F2B53A` | **Small accents only**: labels on red, the step line, focus outline |
+|---|---|---|
+| `--green` forest green | `#234F32` | Headings, nav links, footer background, lids, labels |
+| `--cream` warm cream | `#F6F3EB` | Page background, nav, text on green |
+| `--red` spice red | `#C83E2B` | **Order now**, Add to cart, Checkout, hero title, heritage accents |
+| `--cream-2` | `#EFE9DB` | Process background band |
 
-## Fonts (loaded by `next/font/google` in `app/layout.tsx`)
+Illustration colours: mango `#1B4D2B → #8DB600`, chilli masala `#8B1A10 → #D9381E`, oil `#F5A623` at 75%,
+kraft `#C9A679 → #A67B5B`.
 
-| Font | Use |
-|------|-----|
-| **Fraunces** (soft, chunky serif) | Titles and prices. Uses the "SOFT" and "opsz" variable settings. |
-| **Manrope** | Body text, and small UPPERCASE labels with wide letter-spacing (0.14–0.22em) |
+## Type
+- **Fraunces** (soft, artisanal serif; heavy weights): hero, section titles, prices, product names.
+- **Manrope**: body text; navigation and step labels in UPPERCASE with wide letter-spacing (0.14–0.24em).
 
-## Mood
-
-Bold, appetising and minimal, with lots of empty space and very little text.
-
-## Hard rules
-
-- Text is **never cropped** and **never overlaps the product**, at any screen size.
-  This is done with grid layouts: text and media sit in separate cells, never on top of each other.
-- All media is photoreal. Placeholders are clearly marked and temporary.
-
-## Responsive breakpoints
-
-| Condition | What changes |
-|-----------|--------------|
-| `max-width: 680px` | Nav gets smaller links and a smaller pill |
-| `max-width: 420px` | Nav even tighter. Intro description and location stack. |
-| `max-width: 340px` | "Our process" link hides (very small phones only) |
-| `max-width: 760px` or portrait tablet | Process: video on top, steps below. Product: order block below the jar. |
-| `orientation: portrait` | Intro uses the 4:5 media and portrait title settings |
-| short landscape (`max-height: 460px`) | Intro footer text gets smaller |
-| `prefers-reduced-motion: reduce` | No pinning, no smooth scroll, finished states only |
+## Layout rules
+- Content max width 1400px; generous padding (`--pad`).
+- Text never overlaps illustrations: they sit in separate grid areas.
+- Breakpoints: 860px (nav compact, hero stacks), 900px / portrait tablet (process stacks),
+  560px (nav links on second row), short landscape (process two compact columns).
 
 ## Logo
-
-- Nav and footer use the real Hostota Naturals logo: `public/brand/hostota-logo.png`
-  (background removed from the supplied image; original kept in `work/brand/`).
-  Over red sections the nav puts it on a small cream chip so the green stays readable.
-- A higher-resolution logo (SVG or large PNG) would look sharper; replace the file with the same name.
-- `components/MangoMark.tsx` (a symbol-only mango) is kept as a spare icon.
-- Browser icon: `public/icon.svg` (a cream mango on a red rounded square).
+`public/brand/hostota-logo.png`: the real Hostota Naturals logo (background removed). In the green footer it
+sits on a cream chip. A high-resolution original would look sharper.
 
 ## Accessibility
-
-- Keyboard focus shows a turmeric outline.
-- Size cards are real radio buttons (hidden visually, still keyboard-usable).
-- Canvases have `aria-label` descriptions.
-- Reduced motion is respected.
+Visible focus ring, 44px touch targets, radio-group size buttons, `aria-label`s on illustrations,
+cart drawer closes with Escape, reduced motion respected.

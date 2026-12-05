@@ -1,63 +1,46 @@
-# 5. Scroll-driven animation explained
+# 5. The animated illustrations
 
-## Why not just play a video?
+## Everything is SVG
 
-A normal `<video>` cannot be scrubbed smoothly backwards and forwards by scroll
-on every browser. So, like Apple does, we:
+All pictures are **inline SVG** drawn in React. No image or video files. Advantages:
+sharp on every screen, tiny download, easy to recolour, and animatable from code.
 
-1. Turn each video clip into a numbered list of images (frames): `0001.webp`, `0002.webp` and so on.
-2. Draw the right frame on a `<canvas>` based on how far you've scrolled.
+## Realism toolkit (`components/art/Defs.tsx`)
 
-## The golden rule: a pure function of scroll
+Defined once and reused by id:
 
-```
-frame = f(scroll position)
-```
+| Technique | Ids | Used for |
+|---|---|---|
+| Multi-stop radial/linear gradients | `g-mango`, `g-midi`, `g-chilli`, `g-masala`, `g-oil`, `g-glass`, `g-lid`, `g-kraft`, `g-wood`, `g-brass`, `g-ceramic` | Rounded, lit surfaces |
+| Texture patterns | `p-speckle`, `p-grain`, `p-chunks`, `p-midichunks`, `p-fiber`, `p-woodgrain`, `p-weave`, `p-ridges` | Mango skin dots, spice grains, pickle pieces, kraft fibres, wood, bamboo weave, lid ridges |
+| Filters | `soft-shadow` (feDropShadow), `inner-glow`, `ao` (blurred ground shadow), `small-shadow` | Depth, glass glow, objects sitting on the surface |
+| Symbols | `s-mango`, `s-midi`, `s-chilli`, `s-cube`, `s-leaf`, `s-mustard`, `s-fenugreek` | Reused shapes via `<use>` |
 
-Nothing depends on time or on "what happened before". So scrolling back plays
-everything in reverse perfectly, and jumping to any point shows the right frame.
+Glass jars use translucent white→cream gradients (opacity ~0.06–0.6) with sharp vertical rim lights.
 
-## Progress maths (`lib/scroll.ts → sectionProgress`)
+## Motion = a pure function of progress
 
-```
-travel   = section height − screen height
-progress = clamp( −sectionTop / travel , 0, 1 )
-```
+Each scene in `scenes.tsx` is `Scene({ t })` where `t` is 0..1. Positions, rotations and opacities
+are calculated from `t` only, so scrolling back plays the scene backwards exactly.
 
-- progress 0 = the section top has just reached the top of the screen.
-- progress 1 = the section bottom has reached the bottom of the screen.
+Helpers in `lib/anim.ts`:
 
-## Joining clips with dissolves (`lib/frameSequence.ts`)
+- `seg(t, a, b)`: local progress of `t` between `a` and `b` (for staging actions)
+- `easeOut`: the `cubic-bezier(0.22, 1, 0.36, 1)` curve
+- `drop`: real gravity fall with one small bounce (mangoes landing)
+- `lerp`, `clamp`, `easeInOut`
 
-Several clips are placed on one timeline. Neighbouring clips **overlap by 10
-frames** (`DISSOLVE_FRAMES` in `lib/media.ts`). In the overlap, the older clip is
-drawn first and the newer one is drawn on top with growing transparency, which
-gives a short cross-fade.
-
-```
-clip A: [==========]
-clip B:          [==========]
-                 ^^ dissolve (10 frames)
+Example: a mango that starts falling at 20% of the step and lands by 55%:
+```ts
+const p = seg(t, 0.2, 0.55);
+const y = lerp(-120, 350, drop(p));
 ```
 
-## Fitting the frame ("contain" + zoom)
+## Ambient micro-animations (CSS)
 
-- Frames are drawn with **contain**: the whole frame is always visible and never cropped.
-- The video backdrop is graded to **exactly** the page colour, so the frame's
-  edges are invisible.
-- On tall screens (phones) it zooms up to 1.7× so the product stays large. The
-  cropped edges are only backdrop, so nothing important is lost.
+Time-based loops that don't depend on scroll: `.wisp` (aroma rising), `.glint` (light sweeping over
+glass), `.float` (spice particles drifting), `.shimmer` (oil stream). All switch off for reduced motion.
 
-## Smart loading
+## Smooth scrolling
 
-- The first frame of each clip loads first. If it is missing, that clip shows a placeholder.
-- The rest load in a "spread" order: the first, last and middle frames, then quarters, and so on.
-  So a rough version is scrubbable early and fills in as more frames arrive.
-- While a frame is still loading, the nearest loaded frame is shown.
-- Canvas resolution follows the screen's pixel density (capped at 2× for speed).
-
-## Smooth scrolling: Lenis (`components/SmoothScroll.tsx`)
-
-Lenis smooths the wheel and trackpad. On every scroll tick it calls
-`emitScrollFrame()`. Every scene listens with `onScrollFrame()` and redraws.
-Lenis is turned off when the visitor prefers reduced motion.
+Lenis smooths wheel and trackpad and calls `emitScrollFrame()` each tick; scenes listen with `onScrollFrame()`.
