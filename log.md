@@ -7,3 +7,4 @@
 - All media are marked placeholders. Wrote generation prompts in work/media-prompts.md and a frame extraction script (npm run frames).
 - Checked layouts on desktop 1440×900, tablet landscape 1180×820, phone 390×844 and phone landscape 844×390.
 - Changed intro location from Guntur to "Heggarni, Sirsi, Karnataka"; added full Heggarni address to footer and structured data.
+- Added docs/ onboarding folder (overview, setup, structure, how it works, animation, media, design, SEO, deploy, skills A-Z, troubleshooting, recipes).

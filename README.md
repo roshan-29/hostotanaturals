@@ -26,6 +26,10 @@ Prompts for generating all stills and clips: [`work/media-prompts.md`](work/medi
   `public/media/manifest.json`; the site picks them up automatically.
 - Hanging mango loop: `public/media/product/mango-sway.mp4` and `mango-still.webp`.
 
+## Documentation
+
+New to the project? Start with [`docs/README.md`](docs/README.md).
+
 ## Structure
 
 - `components/Intro.tsx`: reel hook, scroll locked until the title is up
