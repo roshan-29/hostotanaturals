@@ -36,7 +36,16 @@ const p = seg(t, 0.2, 0.55);
 const y = lerp(-120, 350, drop(p));
 ```
 
-## Making it look real (not "AI-drawn")
+## The process stage is now a photo (Dec 2026)
+`components/PhotoStage.tsx` shows one photograph (`public/process/barni-table.webp`, original in
+`work/reference/`). A virtual camera pans and zooms between details as you scroll: `KEYS` holds one
+focus point (x, y as fractions of the photo) and zoom per step. On top, in photo coordinates so they move
+with the picture: a breathing window glow, a light band that crosses the table with scroll, floating dust,
+twinkling oil glints, a tiny handheld sway, then vignette + grain (`<Lens/>`).
+To use a different photo: replace the file, update `PHOTO` (size) and move the `KEYS`, `GLINTS` and `MOTES`.
+The older drawn scenes are kept in `work/archive-v2-svg-scenes/scenes.tsx`.
+
+## Making the drawn art look real (hero, products)
 - **Real textures, made in the browser.** `lib/textures.ts` paints mango skin, teak, kraft paper, lime plaster,
   tabletop planks, ground masala, clay speckle and film grain onto small canvases with seeded noise, then
   `Defs.tsx` uses them as SVG pattern images (`t-*`, and swaps into `p-speckle`, `p-fiber`, `p-woodgrain`, `p-grain`).

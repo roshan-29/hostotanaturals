@@ -13,7 +13,10 @@
 
 - Process art is pure SVG + browser-made textures. It can look tactile but not photoreal; truly photoreal needs real photos/video of the process or paid AI video (needs Roshan's OK on credits).
 
+- Process stage now uses Roshan's reference photo (barni on a table) with a scroll camera and light effects. Photo is only 736×986, so zoom is kept low.
+
 ## Open questions for Roshan
+- Who owns the reference barni photo? It looks like a stock/Pinterest/AI image; confirm rights or replace with own photo before launch. A full-resolution original would be sharper.
 - Real prices for all sizes.
 - Razorpay keys (test first); how to collect delivery address; where to save paid orders.
 - Real contact email/phone.

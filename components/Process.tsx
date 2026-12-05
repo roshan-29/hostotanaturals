@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { SCENES } from "./art/scenes";
-import { Backdrop, Lens } from "./art/parts";
+import PhotoStage from "./PhotoStage";
 import { clamp } from "@/lib/anim";
 import { onScrollFrame, prefersReducedMotion, sectionProgress } from "@/lib/scroll";
 
@@ -14,23 +13,12 @@ const STEPS = [
   { short: "Jar & box", title: "Jarring & boxing", text: "Filled into glass jars, sealed airtight, labelled and boxed in kraft for delivery." },
 ];
 const N = STEPS.length;
-const FADE = 0.08; // dissolve between steps, in step units
 
 export default function Process() {
   const pinRef = useRef<HTMLDivElement>(null);
   const [p, setP] = useState(0);
   const [reduced, setReduced] = useState(false);
   const [picked, setPicked] = useState(0);
-  const [narrow, setNarrow] = useState(false);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 600px)");
-    const set = () => setNarrow(mq.matches);
-    set();
-    mq.addEventListener("change", set);
-    return () => mq.removeEventListener("change", set);
-  }, []);
-
   useEffect(() => {
     const r = prefersReducedMotion();
     setReduced(r);
@@ -89,24 +77,7 @@ export default function Process() {
           </ol>
 
           <div className="process__stage">
-            <svg viewBox={narrow ? "80 40 860 560" : "0 0 1000 640"} role="img" aria-label={`${STEPS[active].title}: ${STEPS[active].text}`}>
-              <Backdrop />
-              {SCENES.map((Scene, i) => {
-                const local = pos - i;
-                if (local < -FADE || local > 1 + FADE) return null;
-                const fadeIn = i === 0 ? 1 : clamp((local + FADE) / (2 * FADE));
-                const fadeOut = i === N - 1 ? 1 : clamp((1 + FADE - local) / (2 * FADE));
-                const o = fadeIn * fadeOut;
-                const visible = reduced ? i === active : true;
-                if (!visible) return null;
-                return (
-                  <g key={i} opacity={reduced ? 1 : o}>
-                    <Scene t={clamp(local)} />
-                  </g>
-                );
-              })}
-              <Lens />
-            </svg>
+            <PhotoStage pos={pos} reduced={reduced} label={`${STEPS[active].title}: ${STEPS[active].text}`} />
           </div>
 
           <div className="process__caption" aria-live="polite">
