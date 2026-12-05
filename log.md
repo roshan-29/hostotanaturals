@@ -1,0 +1,8 @@
+# Log
+
+## 2026-12-05
+- Built the Next.js single-page site: fixed nav (flips colours, hides on scroll down), intro reel with scroll lock and title rise, pinned process scene with step indicator, pinned product scene with jar sequence and order block, footer/contact.
+- SEO: metadata, Open Graph, canonical, robots.txt, sitemap.xml, JSON-LD (Organization + Product with INR offers).
+- Reduced motion: finished states, no pinning, no smooth scroll.
+- All media are marked placeholders. Wrote generation prompts in work/media-prompts.md and a frame extraction script (npm run frames).
+- Checked layouts on desktop 1440×900, tablet landscape 1180×820, phone 390×844 and phone landscape 844×390.
