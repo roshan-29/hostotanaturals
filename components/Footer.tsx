@@ -17,7 +17,9 @@ export default function Footer() {
           <div>
             <p className="eyebrow">Find us</p>
             <address className="footer__text">
-              Heggarni, near Sirsi, Karnataka
+              38/ Hostota, Siddhapura, Heggarni 581331
+              <br />
+              near Sirsi, Uttara Kannada, Karnataka
               <br />
               Pattanagere, Bengaluru, Karnataka
             </address>

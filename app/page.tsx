@@ -17,7 +17,14 @@ const jsonLd = {
       url: SITE_URL,
       logo: `${SITE_URL}/icon.svg`,
       address: [
-        { "@type": "PostalAddress", addressLocality: "Heggarni, Sirsi", addressRegion: "Karnataka", addressCountry: "IN" },
+        {
+          "@type": "PostalAddress",
+          streetAddress: "38/ Hostota, Siddhapura",
+          addressLocality: "Heggarni",
+          postalCode: "581331",
+          addressRegion: "Karnataka",
+          addressCountry: "IN",
+        },
         { "@type": "PostalAddress", addressLocality: "Pattanagere, Bengaluru", addressRegion: "Karnataka", addressCountry: "IN" },
       ],
     },

@@ -7,8 +7,10 @@
 - Later scenes (frames, hanging mango) load only after the intro finishes.
 - Nav mark is a symbol-only mango with stem and leaf (leaf echoes the Hostota logo), single colour so it flips red/cream.
 
+- Intro location: "Heggarni, Sirsi, Karnataka." (Roshan confirmed Karnataka brand, not Guntur.)
+- Heggarni address from public listing: 38/ Hostota, Siddhapura, Heggarni 581331, Karnataka.
+
 ## Open questions for Roshan
-- Intro location says "Guntur, Andhra Pradesh" (as in the brief), but the brand is in Karnataka (Heggarni near Sirsi / Pattanagere, Bengaluru). Keep or change?
 - Prices ₹149 / ₹299 / ₹549 are placeholders.
 - Order now: no checkout yet. Choose: WhatsApp order, Razorpay, Shopify, or other.
 - Contact phone / email for the footer.

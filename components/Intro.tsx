@@ -234,7 +234,7 @@ export default function Intro() {
           <svg width="14" height="18" viewBox="0 0 14 18" aria-hidden="true">
             <path d="M7 0a7 7 0 0 0-7 7c0 5.2 7 11 7 11s7-5.8 7-11a7 7 0 0 0-7-7Zm0 9.6A2.6 2.6 0 1 1 7 4.4a2.6 2.6 0 0 1 0 5.2Z" fill="currentColor" />
           </svg>
-          Guntur, Andhra Pradesh.
+          Heggarni, Sirsi, Karnataka.
         </p>
       </div>
     </section>

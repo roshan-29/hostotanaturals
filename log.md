@@ -6,3 +6,4 @@
 - Reduced motion: finished states, no pinning, no smooth scroll.
 - All media are marked placeholders. Wrote generation prompts in work/media-prompts.md and a frame extraction script (npm run frames).
 - Checked layouts on desktop 1440×900, tablet landscape 1180×820, phone 390×844 and phone landscape 844×390.
+- Changed intro location from Guntur to "Heggarni, Sirsi, Karnataka"; added full Heggarni address to footer and structured data.
