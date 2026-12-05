@@ -1,6 +1,18 @@
+"use client";
+
 // Shared SVG definitions (gradients, textures, filters, reusable shapes).
 // Rendered once on the page; every illustration references these ids.
+// Photo-like textures are painted on a canvas in the browser (lib/textures.ts)
+// and swapped in for the simple vector fallbacks once ready.
+import { useEffect, useState } from "react";
+import { makeTextures, Textures } from "@/lib/textures";
+
 export default function Defs() {
+  const [tx, setTx] = useState<Textures | null>(null);
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setTx(makeTextures()));
+    return () => cancelAnimationFrame(id);
+  }, []);
   return (
     <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true" focusable="false">
       <defs>
@@ -49,11 +61,13 @@ export default function Defs() {
           <stop offset="0.55" stopColor="#2F6B33" />
           <stop offset="1" stopColor="#1B4D2B" />
         </linearGradient>
-        <pattern id="p-speckle" width="22" height="22" patternUnits="userSpaceOnUse">
+        <pattern id="p-speckle" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="scale(2.6)">
+          {tx ? <image href={tx.skin} width="22" height="22" /> : (<>
           <circle cx="4" cy="5" r="0.9" fill="#E8F2A6" opacity="0.55" />
           <circle cx="15" cy="9" r="0.7" fill="#1B3A1E" opacity="0.35" />
           <circle cx="9" cy="17" r="0.8" fill="#E8F2A6" opacity="0.45" />
           <circle cx="19" cy="19" r="0.6" fill="#1B3A1E" opacity="0.3" />
+        </>)}
         </pattern>
         <linearGradient id="g-flesh" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#FBF0C2" />
@@ -72,11 +86,13 @@ export default function Defs() {
           <stop offset="0.55" stopColor="#B02A16" />
           <stop offset="1" stopColor="#8B1A10" />
         </radialGradient>
-        <pattern id="p-grain" width="12" height="12" patternUnits="userSpaceOnUse">
+        <pattern id="p-grain" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="scale(3)">
+          {tx ? <image href={tx.masala} width="12" height="12" opacity="0.8" /> : (<>
           <circle cx="2" cy="3" r="0.8" fill="#F2A35C" opacity="0.55" />
           <circle cx="8" cy="2" r="0.6" fill="#4A0D06" opacity="0.5" />
           <circle cx="5" cy="8" r="0.7" fill="#F4C27A" opacity="0.45" />
           <circle cx="10" cy="10" r="0.5" fill="#3A0A05" opacity="0.5" />
+        </>)}
         </pattern>
         <linearGradient id="g-oil" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="#E08E0B" stopOpacity="0.75" />
@@ -149,9 +165,11 @@ export default function Defs() {
           <stop offset="0" stopColor="#A9845A" />
           <stop offset="1" stopColor="#7E5B3E" />
         </linearGradient>
-        <pattern id="p-fiber" width="40" height="40" patternUnits="userSpaceOnUse">
+        <pattern id="p-fiber" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="scale(2.5)">
+          {tx ? <image href={tx.kraft} width="40" height="40" opacity="0.75" /> : (<>
           <path d="M2 6l9 2M20 3l7-1M30 14l8 3M6 22l10-2M24 30l6 3M3 36l8-1M33 34l5-4" stroke="#6E4E30" strokeWidth="0.7" opacity="0.35" />
           <path d="M14 14l6 1M28 22l5 1M10 30l4-2" stroke="#E8CFA6" strokeWidth="0.7" opacity="0.4" />
+        </>)}
         </pattern>
         <linearGradient id="g-label" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#FBF8F0" />
@@ -168,9 +186,11 @@ export default function Defs() {
           <stop offset="0" stopColor="#8A5A2E" />
           <stop offset="1" stopColor="#5E3B1B" />
         </linearGradient>
-        <pattern id="p-woodgrain" width="120" height="14" patternUnits="userSpaceOnUse">
+        <pattern id="p-woodgrain" width="120" height="14" patternUnits="userSpaceOnUse" patternTransform="scale(2.4 3)">
+          {tx ? <image href={tx.wood} width="120" height="14" opacity="0.7" preserveAspectRatio="none" /> : (<>
           <path d="M0 4c30-3 60 3 120-1M0 10c40 2 80-3 120 1" stroke="#5E3B1B" strokeWidth="0.8" fill="none" opacity="0.35" />
           <ellipse cx="70" cy="7" rx="5" ry="1.6" fill="none" stroke="#5E3B1B" strokeWidth="0.7" opacity="0.3" />
+        </>)}
         </pattern>
         <linearGradient id="g-bamboo" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#E3C27E" />
@@ -212,6 +232,90 @@ export default function Defs() {
           <stop offset="0" stopColor="#F3EBD8" />
           <stop offset="1" stopColor="#D9CBA9" />
         </linearGradient>
+
+
+        {/* ---------- photo-like texture patterns (painted in the browser) ---------- */}
+        <pattern id="t-grain" width="160" height="160" patternUnits="userSpaceOnUse">
+          {tx && <image href={tx.grain} width="160" height="160" />}
+        </pattern>
+        <pattern id="t-plaster" x="-200" y="-200" width="1400" height="1040" patternUnits="userSpaceOnUse">
+          {tx ? <image href={tx.plaster} width="1400" height="1040" preserveAspectRatio="none" /> : <rect width="1400" height="1040" fill="#EFE8D8" />}
+        </pattern>
+        <pattern id="t-table" width="1024" height="256" patternUnits="userSpaceOnUse">
+          {tx ? <image href={tx.table} width="1024" height="256" preserveAspectRatio="none" /> : <rect width="1024" height="256" fill="#8A5A30" />}
+        </pattern>
+        <pattern id="t-ceramic" width="128" height="128" patternUnits="userSpaceOnUse">
+          {tx && <image href={tx.ceramic} width="128" height="128" opacity="0.55" />}
+        </pattern>
+        <pattern id="t-masala" width="96" height="96" patternUnits="userSpaceOnUse" patternTransform="scale(0.8)">
+          {tx ? <image href={tx.masala} width="96" height="96" /> : <rect width="96" height="96" fill="#B02A16" />}
+        </pattern>
+
+        {/* ---------- extra filters ---------- */}
+        <filter id="mb1" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="0.5 2.5" /></filter>
+        <filter id="mb2" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="0.8 5" /></filter>
+        <filter id="mb3" x="-20%" y="-80%" width="140%" height="260%"><feGaussianBlur stdDeviation="1 9" /></filter>
+        <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="4" result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <filter id="haze" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14" /></filter>
+        <radialGradient id="g-vignette" cx="50%" cy="45%" r="75%">
+          <stop offset="0.55" stopColor="#000" stopOpacity="0" />
+          <stop offset="1" stopColor="#2a1a08" stopOpacity="0.38" />
+        </radialGradient>
+        <linearGradient id="g-tabletop" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#fff2d8" stopOpacity="0.28" />
+          <stop offset="0.25" stopColor="#000" stopOpacity="0" />
+          <stop offset="1" stopColor="#1a0e04" stopOpacity="0.45" />
+        </linearGradient>
+        <radialGradient id="g-window" cx="22%" cy="8%" r="80%">
+          <stop offset="0" stopColor="#FFF6DE" stopOpacity="0.85" />
+          <stop offset="0.5" stopColor="#FFF6DE" stopOpacity="0.15" />
+          <stop offset="1" stopColor="#FFF6DE" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id="g-mango2" cx="34%" cy="30%" r="80%">
+          <stop offset="0" stopColor="#E4E27A" />
+          <stop offset="0.3" stopColor="#A9C23A" />
+          <stop offset="0.65" stopColor="#5E8E2E" />
+          <stop offset="1" stopColor="#2A5A28" />
+        </radialGradient>
+        <radialGradient id="g-mango3" cx="36%" cy="28%" r="82%">
+          <stop offset="0" stopColor="#A9CC4A" />
+          <stop offset="0.3" stopColor="#5E962C" />
+          <stop offset="0.7" stopColor="#2C5E2A" />
+          <stop offset="1" stopColor="#163C20" />
+        </radialGradient>
+        <symbol id="s-mango2" viewBox="0 0 120 150" overflow="visible">
+          <path d="M58 20C30 22 12 54 14 90c2 34 22 56 50 54 28-2 46-28 44-64-2-22-10-36-22-48-8-8-16-12-28-12Z" fill="url(#g-mango2)" />
+          <path d="M58 20C30 22 12 54 14 90c2 34 22 56 50 54 28-2 46-28 44-64-2-22-10-36-22-48-8-8-16-12-28-12Z" fill="url(#p-speckle)" />
+          <path d="M98 60c6 20 4 42-8 60-6 9-14 16-24 20 20-14 32-40 32-80Z" fill="#0F2E19" opacity="0.25" />
+          <ellipse cx="40" cy="56" rx="11" ry="18" fill="url(#g-gloss)" transform="rotate(-24 40 56)" opacity="0.8" />
+          <ellipse cx="72" cy="112" rx="4" ry="3" fill="#5A3A12" opacity="0.35" />
+          <path d="M58 22c-1-7 0-12 3-16" stroke="#4A3315" strokeWidth="4" strokeLinecap="round" fill="none" />
+        </symbol>
+        <symbol id="s-mango3" viewBox="0 0 120 150" overflow="visible">
+          <path d="M62 16C32 14 10 48 12 88c2 38 26 58 54 56 28-2 44-30 42-64-1-22-10-38-22-50-8-8-14-14-24-14Z" fill="url(#g-mango3)" />
+          <path d="M62 16C32 14 10 48 12 88c2 38 26 58 54 56 28-2 44-30 42-64-1-22-10-38-22-50-8-8-14-14-24-14Z" fill="url(#p-speckle)" />
+          <path d="M96 56c8 18 8 42-4 62-6 10-16 18-26 22 22-12 34-38 30-84Z" fill="#0A2412" opacity="0.3" />
+          <ellipse cx="38" cy="50" rx="12" ry="19" fill="url(#g-gloss)" transform="rotate(-18 38 50)" opacity="0.75" />
+          <path d="M40 100c4 2 8 2 10-1" stroke="#3E2A0E" strokeWidth="1.2" opacity="0.35" fill="none" />
+          <path d="M62 18c0-8 2-13 6-17" stroke="#4A3315" strokeWidth="4" strokeLinecap="round" fill="none" />
+          <path d="M68 4c10-6 26-6 34 2-9 8-24 9-34-2Z" fill="url(#g-leaf)" />
+        </symbol>
+        <symbol id="s-cube2" viewBox="0 0 40 40" overflow="visible">
+          <path d="M3 14l12-9 21 5-12 9z" fill="#FBF0C2" />
+          <path d="M3 14l21 5v14L3 28z" fill="url(#g-flesh)" />
+          <path d="M24 19l12-9v14l-12 9z" fill="#2F6B33" />
+          <path d="M24 19l12-9v3l-12 9z" fill="#9BC23A" opacity="0.75" />
+        </symbol>
+        <symbol id="s-cube3" viewBox="0 0 40 40" overflow="visible">
+          <path d="M6 10l15-6 13 7-14 7z" fill="#F7E7AE" />
+          <path d="M6 10l14 8v18L6 29z" fill="url(#g-flesh)" />
+          <path d="M20 18l14-7v17l-14 8z" fill="#3F7A2A" />
+          <path d="M20 18l14-7v2l-14 8z" fill="#8DB600" opacity="0.7" />
+          <circle cx="12" cy="20" r="1" fill="#fff" opacity="0.7" />
+        </symbol>
 
         {/* ---------- reusable shapes ---------- */}
         <symbol id="s-mango" viewBox="0 0 120 150" overflow="visible">

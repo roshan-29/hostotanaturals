@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { SCENES } from "./art/scenes";
+import { Backdrop, Lens } from "./art/parts";
 import { clamp } from "@/lib/anim";
 import { onScrollFrame, prefersReducedMotion, sectionProgress } from "@/lib/scroll";
 
@@ -89,6 +90,7 @@ export default function Process() {
 
           <div className="process__stage">
             <svg viewBox={narrow ? "80 40 860 560" : "0 0 1000 640"} role="img" aria-label={`${STEPS[active].title}: ${STEPS[active].text}`}>
+              <Backdrop />
               {SCENES.map((Scene, i) => {
                 const local = pos - i;
                 if (local < -FADE || local > 1 + FADE) return null;
@@ -103,6 +105,7 @@ export default function Process() {
                   </g>
                 );
               })}
+              <Lens />
             </svg>
           </div>
 

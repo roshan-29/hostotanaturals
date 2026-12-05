@@ -4,17 +4,63 @@ export function Shadow({ cx, cy, rx, ry = rx * 0.16, o = 0.32 }: { cx: number; c
   return <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill="#3b2a12" opacity={o} filter="url(#ao)" />;
 }
 
-export function Mango({ x, y, s = 1, r = 0, o = 1 }: { x: number; y: number; s?: number; r?: number; o?: number }) {
-  return <use href="#s-mango" width={120 * s} height={150 * s} x={-60 * s} y={-80 * s} transform={`translate(${x} ${y}) rotate(${r})`} opacity={o} />;
+const MANGOS = ["#s-mango", "#s-mango2", "#s-mango3"];
+/** A mango. v picks one of three natural variants; sx/sy squash; blur = motion blur level 0-3. */
+export function Mango({ x, y, s = 1, r = 0, o = 1, v = 0, sx = 1, sy = 1, blur = 0 }: { x: number; y: number; s?: number; r?: number; o?: number; v?: number; sx?: number; sy?: number; blur?: number }) {
+  return (
+    <use
+      href={MANGOS[v % 3]}
+      width={120 * s}
+      height={150 * s}
+      x={-60 * s}
+      y={-80 * s}
+      transform={`translate(${x} ${y}) rotate(${r}) scale(${sx} ${sy})`}
+      opacity={o}
+      filter={blur ? `url(#mb${Math.min(3, blur)})` : undefined}
+    />
+  );
 }
+/** Deterministic pseudo-random 0..1 for index i (so frames never flicker). */
+export const hash = (i: number) => {
+  const x = Math.sin(i * 127.1 + 311.7) * 43758.5453;
+  return x - Math.floor(x);
+};
 export function Midi({ x, y, s = 1, r = 0 }: { x: number; y: number; s?: number; r?: number }) {
   return <use href="#s-midi" width={70 * s} height={80 * s} x={-35 * s} y={-44 * s} transform={`translate(${x} ${y}) rotate(${r})`} />;
 }
 export function Chilli({ x, y, s = 1, r = 0, o = 1 }: { x: number; y: number; s?: number; r?: number; o?: number }) {
   return <use href="#s-chilli" width={40 * s} height={180 * s} x={-20 * s} y={-90 * s} transform={`translate(${x} ${y}) rotate(${r})`} opacity={o} />;
 }
-export function Cube({ x, y, s = 1, r = 0, o = 1 }: { x: number; y: number; s?: number; r?: number; o?: number }) {
-  return <use href="#s-cube" width={40 * s} height={40 * s} x={-20 * s} y={-20 * s} transform={`translate(${x} ${y}) rotate(${r})`} opacity={o} />;
+const CUBES = ["#s-cube", "#s-cube2", "#s-cube3"];
+export function Cube({ x, y, s = 1, r = 0, o = 1, v = 0 }: { x: number; y: number; s?: number; r?: number; o?: number; v?: number }) {
+  return <use href={CUBES[v % 3]} width={40 * s} height={40 * s} x={-20 * s} y={-20 * s} transform={`translate(${x} ${y}) rotate(${r})`} opacity={o} />;
+}
+
+/** The set: lime-plaster wall, old teak table, soft window light, vignette and film grain. */
+export function Backdrop({ table = 440 }: { table?: number }) {
+  return (
+    <g>
+      <rect x="-200" y="-200" width="1400" height={table + 200} fill="url(#t-plaster)" />
+      <rect x="-200" y="-200" width="1400" height={table + 200} fill="url(#g-window)" />
+      <g opacity="0.22" filter="url(#haze)">
+        <path d="M80 -40 L300 -40 L520 440 L240 440 Z" fill="#FFF6DE" />
+        <path d="M360 -40 L460 -40 L700 440 L590 440 Z" fill="#FFF6DE" />
+      </g>
+      <rect x="-200" y={table} width="1400" height={640 - table + 200} fill="url(#t-table)" />
+      <rect x="-200" y={table} width="1400" height={640 - table + 200} fill="url(#g-tabletop)" />
+      <rect x="-200" y={table - 1} width="1400" height="3" fill="#F7D9A8" opacity="0.5" />
+      <rect x="-200" y={table - 14} width="1400" height="14" fill="#000" opacity="0.06" filter="url(#blur-soft)" />
+    </g>
+  );
+}
+/** Over everything: vignette + grain so the frame reads like a photograph. */
+export function Lens() {
+  return (
+    <g pointerEvents="none">
+      <rect x="-200" y="-200" width="1400" height="1040" fill="url(#g-vignette)" />
+      <rect x="-200" y="-200" width="1400" height="1040" fill="url(#t-grain)" style={{ mixBlendMode: "overlay" }} opacity="0.55" />
+    </g>
+  );
 }
 export function Leaf({ x, y, s = 1, r = 0 }: { x: number; y: number; s?: number; r?: number }) {
   return <use href="#s-leaf" width={80 * s} height={40 * s} x={0} y={-20 * s} transform={`translate(${x} ${y}) rotate(${r})`} />;
@@ -97,8 +143,8 @@ export function Jar({
             <rect x="0" y={top} width="200" height={270 - top} fill="url(#g-pickle)" opacity="0.18" />
             <rect x="0" y={top} width="14" height={270 - top} fill="#3a0a05" opacity="0.35" />
             <rect x="186" y={top} width="14" height={270 - top} fill="#3a0a05" opacity="0.35" />
-            <rect x="0" y={top - 2} width="200" height="12" fill="url(#g-oilpool)" />
-            <rect x="0" y={top - 2} width="200" height="3" fill="#FFE3A3" opacity="0.7" />
+            <path d={`M0 ${top - 4} Q30 ${top - 9} 60 ${top - 3} T120 ${top - 5} T200 ${top - 2} V${top + 10} H0Z`} fill="url(#g-oilpool)" />
+            <path d={`M10 ${top - 5} Q40 ${top - 9} 70 ${top - 4}`} stroke="#FFF1C4" strokeWidth="2" fill="none" opacity="0.8" />
           </>
         )}
       </g>
@@ -169,7 +215,7 @@ export function BasketFront({ x, y, w, h }: { x: number; y: number; w: number; h
   const l = x - w / 2, r = x + w / 2;
   const d = `M${l} ${y} Q${x} ${y + w * 0.2} ${r} ${y} L${r - w * 0.1} ${y + h} Q${x} ${y + h + w * 0.08} ${l + w * 0.1} ${y + h} Z`;
   return (
-    <g>
+    <g filter="url(#rough)">
       <path d={d} fill="url(#p-weave)" />
       <path d={d} fill="url(#g-wood-dark)" opacity="0.18" />
       <path d={`M${l} ${y} Q${x} ${y + w * 0.2} ${r} ${y}`} stroke="#8A6428" strokeWidth="10" fill="none" strokeLinecap="round" />

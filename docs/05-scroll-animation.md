@@ -36,6 +36,20 @@ const p = seg(t, 0.2, 0.55);
 const y = lerp(-120, 350, drop(p));
 ```
 
+## Making it look real (not "AI-drawn")
+- **Real textures, made in the browser.** `lib/textures.ts` paints mango skin, teak, kraft paper, lime plaster,
+  tabletop planks, ground masala, clay speckle and film grain onto small canvases with seeded noise, then
+  `Defs.tsx` uses them as SVG pattern images (`t-*`, and swaps into `p-speckle`, `p-fiber`, `p-woodgrain`, `p-grain`).
+  Nothing is downloaded. Before the textures are ready the old flat patterns show.
+- **A real setting.** `<Backdrop/>` (plaster wall, window light, soft light shafts, wooden table) is drawn first
+  and `<Lens/>` (vignette + grain) last, so every step looks like one photo of a kitchen table.
+- **Nothing is identical.** `hash(i)` gives each mango, cube, chilli and seed its own size, tilt, colour variant
+  (`v`) and timing. There are 3 mango shapes and 3 cube shapes.
+- **Physics, not slides.** Falls use gravity (`drop`), things squash slightly on landing (`sx`/`sy`), fast
+  objects get motion blur (`blur` → filters `mb1..3`), sparks and grains follow arcs (`arc()` in scenes),
+  the basket jolts on impact, the oil stream wobbles and splashes.
+- **Hand-made edges.** The `rough` filter wobbles outlines of baskets, boards and clay pots.
+
 ## Ambient micro-animations (CSS)
 
 Time-based loops that don't depend on scroll: `.wisp` (aroma rising), `.glint` (light sweeping over

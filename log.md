@@ -10,3 +10,4 @@
 - Added docs/ onboarding folder (overview, setup, structure, how it works, animation, media, design, SEO, deploy, skills A-Z, troubleshooting, recipes).
 - Razorpay checkout (server-side order + signature verify), placeholder contact details, real Hostota logo in nav/footer, static preview build (npm run preview) published on claude.ai, docs 13 + run steps.
 - v2 redesign: green/cream/red palette, SVG art kit, illustrated hero with parallax, 5-step scroll process with step pills, 3 product cards, cart drawer + Razorpay cart checkout, green trust footer. v1 moved to work/archive-v1/. Docs updated.
+- Realism pass on process animation: procedural textures (lib/textures.ts), kitchen-table backdrop + lens grain, varied mangoes/cubes, gravity/squash/motion blur, rough edges, wobbling oil, arcs for seeds and powder. Docs 05 and 10 updated.

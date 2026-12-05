@@ -11,6 +11,8 @@
 - Contact placeholders: hello@example.com, +91 00000 00000.
 - Preview: static export as a private claude.ai artifact (no payments).
 
+- Process art is pure SVG + browser-made textures. It can look tactile but not photoreal; truly photoreal needs real photos/video of the process or paid AI video (needs Roshan's OK on credits).
+
 ## Open questions for Roshan
 - Real prices for all sizes.
 - Razorpay keys (test first); how to collect delivery address; where to save paid orders.

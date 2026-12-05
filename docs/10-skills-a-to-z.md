@@ -45,6 +45,9 @@ it is, where it's used here, and where to learn it. ★ = learn this first.
 | **UX / UI design basics** | Hierarchy, whitespace, clear call to action | Minimal copy, big product, Order now | lawsofux.com |
 | **Vercel / hosting** | Putting the site online | See [09-deploy.md](09-deploy.md) | vercel.com/docs |
 
+- **Procedural textures**: value noise / fBm painted on a `<canvas>` and turned into data URLs (`lib/textures.ts`).
+- **SVG filters**: `feTurbulence` + `feDisplacementMap` for rough edges, `feGaussianBlur` for motion blur and haze.
+
 ## Suggested learning path (for a beginner)
 
 1. HTML + CSS basics → Flexbox + Grid → media queries
